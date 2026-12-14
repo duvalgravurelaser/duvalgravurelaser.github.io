@@ -470,6 +470,17 @@ h1 span{color:#e7c263}
 .review-help{font-size:13px;color:#65707b;line-height:1.5;margin:0}
 .review-form button{border:0;cursor:pointer;justify-self:start;font:inherit;font-weight:800}
 @media(max-width:760px){.reviews-wrap{grid-template-columns:1fr}.review-fields{grid-template-columns:1fr}.lettering-gallery{grid-template-columns:1fr}}
+.fete-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fete-product{min-width:0;border:1px solid #e8e0d2;border-radius:14px;padding:12px;background:#fcfaf6}
+.fete-product .gallery{grid-template-columns:1fr}
+.fete-product .photo{aspect-ratio:4/3;width:100%;background:#f4efe4}
+.fete-product .photo img{object-fit:contain}
+.fete-product-info{padding:14px 3px 4px}
+.fete-product-info h4{font-family:Georgia,serif;font-size:21px;line-height:1.25;color:#1d2630;margin:0 0 12px}
+.fete-product-info .price{display:inline-block;white-space:normal;font-size:16px;padding:9px 12px;margin:0 0 12px}
+.fete-product-info p{margin:0 0 10px}
+.fete-product-info .btn{margin-top:8px}
+@media(max-width:700px){.fete-products{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -514,8 +525,8 @@ h1 span{color:#e7c263}
 <section class="section white" id="creations">
   <div class="kicker">Nos créations</div>
   <h2>Produits personnalisés &amp; créations locales</h2>
-  <p class="intro">Découvrez mes porte-clés en bois et en impression 3D, boucles d’oreilles en bois, prénoms personnalisés, tableaux, décorations de porte, silhouettes murales et figurines Halloween et lettrages avec prénom en PLA. Chaque modèle peut inspirer un cadeau personnalisé ou un souvenir des Gorges du Tarn, de la Jonte, de l’Aveyron et de la Lozère. Personnalisation et commandes en quantité sur demande.</p>
-  <div class="category-nav" aria-label="Catégories de créations"><a href="#porte-cles-bois">Porte-clés bois</a><a href="#porte-cles-pla">Porte-clés PLA / impression 3D</a><a href="#prenoms">Prénoms personnalisés</a><a href="#tableaux">Tableaux</a><a href="#decorations-porte">Décorations de porte</a><a href="#silhouettes">Silhouettes murales</a><a href="#boucles">Boucles d’oreilles en bois</a><a href="#marque-pages">Marque-pages</a><a href="#vautours">Figurines vautours en impression 3D</a><a href="#halloween">Halloween</a><a href="#lettrage-pla">Lettrage en PLA</a></div>
+  <p class="intro">Découvrez mes porte-clés en bois et en impression 3D, boucles d’oreilles en bois, prénoms personnalisés, tableaux, décorations de porte, silhouettes murales, figurines Halloween, lettrages avec prénom en PLA et créations pour vos fêtes. Chaque modèle peut inspirer un cadeau personnalisé ou un souvenir des Gorges du Tarn, de la Jonte, de l’Aveyron et de la Lozère. Personnalisation et commandes en quantité sur demande.</p>
+  <div class="category-nav" aria-label="Catégories de créations"><a href="#porte-cles-bois">Porte-clés bois</a><a href="#porte-cles-pla">Porte-clés PLA / impression 3D</a><a href="#prenoms">Prénoms personnalisés</a><a href="#tableaux">Tableaux</a><a href="#decorations-porte">Décorations de porte</a><a href="#silhouettes">Silhouettes murales</a><a href="#boucles">Boucles d’oreilles en bois</a><a href="#marque-pages">Marque-pages</a><a href="#vautours">Figurines vautours en impression 3D</a><a href="#halloween">Halloween</a><a href="#lettrage-pla">Lettrage en PLA</a><a href="#pour-vos-fetes">Pour vos fêtes</a></div>
   <div class="products-wrap">
     <article class="product-category" id="porte-cles-bois">
       <div class="cat-head"><div><span class="cat-number">01</span><h3>Porte-clés bois</h3><p>Créations en bois gravées et découpées au laser.</p></div><div class="price">4,90 €</div></div>
@@ -650,6 +661,21 @@ h1 span{color:#e7c263}
       <div class="cat-head"><div><span class="cat-number">11</span><h3>Lettrage avec prénom en PLA</h3><p>Initiale et prénom personnalisés, réalisés en impression 3D · 15 à 17 cm · Deux couleurs au choix.</p></div><div class="price">19,90 €</div></div>
       <div class="gallery lettering-gallery"><button class="photo" type="button" data-full="lettrage-prenom-adeline-pla.webp" aria-label="Agrandir : lettrage Adeline en PLA"><img src="lettrage-prenom-adeline-pla.webp" alt="Initiale A rose avec prénom Adeline en gris, réalisée en PLA" loading="lazy"></button></div>
       <div class="custom-request"><strong>Votre prénom, vos couleurs</strong><p>Indiquez-moi le prénom, l’initiale, les couleurs et les dimensions souhaitées pour recevoir un devis adapté.</p><button type="button" class="btn primary open-custom-request" data-category="Lettrage avec prénom en PLA">Demander une personnalisation →</button></div>
+    </article>
+    <article class="product-category" id="pour-vos-fetes">
+      <div class="cat-head"><div><span class="cat-number">12</span><h3>Pour vos fêtes</h3><p>Des créations personnalisées pour les anniversaires, mariages et autres événements.</p></div></div>
+      <div class="fete-products">
+        <div class="fete-product">
+          <div class="gallery"><button class="photo" type="button" data-full="urnes-personnalisees-anniversaire.jpeg" aria-label="Agrandir : urnes personnalisées en bois"><img src="urnes-personnalisees-anniversaire.jpeg" alt="Deux urnes en bois personnalisées pour les 40 ans d’Anthony et les 60 ans de Gilles" loading="lazy"></button></div>
+          <div class="fete-product-info">
+            <h4>Urnes personnalisées en bois</h4>
+            <div class="price">À partir de 81,90 € l’unité</div>
+            <p>Pour un anniversaire, un mariage ou une autre fête : prénom, âge, thème et couleurs selon votre projet. La photo montre deux exemples de réalisations personnalisées.</p>
+            <p>Pour une urne plus complexe, tarif sur devis.</p>
+            <button type="button" class="btn primary open-custom-request" data-category="Urne personnalisée en bois">Demander une urne personnalisée →</button>
+          </div>
+        </div>
+      </div>
     </article></div>
   <div class="price-note"><strong>Quantités &amp; professionnels :</strong> devis personnalisé sur demande. Pour un modèle, une couleur ou une personnalisation particulière, contactez-moi directement.</div>
 </section>
@@ -788,7 +814,7 @@ const price=t=>{let m=(t||"").replace(",",".").match(/\d+(?:\.\d+)?/);return m?+
 const money=n=>n.toFixed(2).replace(".",",")+" €";
 
 document.querySelectorAll(".product-category").forEach(cat=>{
-  if(cat.id==="halloween"||cat.id==="lettrage-pla") return; // Prix spécifiques ou devis personnalisé.
+  if(cat.id==="halloween"||cat.id==="lettrage-pla"||cat.id==="pour-vos-fetes") return; // Prix spécifiques ou devis personnalisé.
   const title=(cat.querySelector("h3")?.textContent||"Produit").trim();
   const low=title.toLowerCase();
   const pref=(prefixes.find(x=>low.includes(x[0]))||["","PROD"])[1];
