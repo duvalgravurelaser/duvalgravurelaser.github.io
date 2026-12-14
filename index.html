@@ -472,6 +472,7 @@ h1 span{color:#e7c263}
 @media(max-width:760px){.reviews-wrap{grid-template-columns:1fr}.review-fields{grid-template-columns:1fr}.lettering-gallery{grid-template-columns:1fr}}
 .fete-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .fete-product{min-width:0;border:1px solid #e8e0d2;border-radius:14px;padding:12px;background:#fcfaf6}
+.fete-product:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:20px}
 .fete-product .gallery{grid-template-columns:1fr}
 .fete-product .photo{aspect-ratio:4/3;width:100%;background:#f4efe4}
 .fete-product .photo img{object-fit:contain}
@@ -480,7 +481,7 @@ h1 span{color:#e7c263}
 .fete-product-info .price{display:inline-block;white-space:normal;font-size:16px;padding:9px 12px;margin:0 0 12px}
 .fete-product-info p{margin:0 0 10px}
 .fete-product-info .btn{margin-top:8px}
-@media(max-width:700px){.fete-products{grid-template-columns:1fr}}
+@media(max-width:700px){.fete-products{grid-template-columns:1fr}.fete-product:first-child{grid-template-columns:1fr;gap:0}}
 </style>
 </head>
 <body>
@@ -666,7 +667,7 @@ h1 span{color:#e7c263}
       <div class="cat-head"><div><span class="cat-number">12</span><h3>Pour vos fêtes</h3><p>Des créations personnalisées pour les anniversaires, mariages et autres événements.</p></div></div>
       <div class="fete-products">
         <div class="fete-product">
-          <div class="gallery"><button class="photo" type="button" data-full="urnes-personnalisees-anniversaire.jpeg" aria-label="Agrandir : urnes personnalisées en bois"><img src="urnes-personnalisees-anniversaire.jpeg" alt="Deux urnes en bois personnalisées pour les 40 ans d’Anthony et les 60 ans de Gilles" loading="lazy"></button></div>
+          <div class="gallery"><button class="photo" type="button" data-full="urnes-personnalisees-detourees.png" aria-label="Agrandir : urnes personnalisées en bois"><img src="urnes-personnalisees-detourees.png" alt="Deux urnes en bois personnalisées pour les 40 ans d’Anthony et les 60 ans de Gilles" loading="lazy"></button></div>
           <div class="fete-product-info">
             <h4>Urnes personnalisées en bois</h4>
             <div class="price">À partir de 81,90 € l’unité</div>
