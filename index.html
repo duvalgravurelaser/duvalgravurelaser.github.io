@@ -793,7 +793,7 @@ h1 span{color:#e7c263}
 <button class="cart-fab" id="cartFab">Panier <span class="cart-count" id="cartCount">0</span></button>
 <div class="cart-panel" id="cartPanel"><div class="cart-box">
 <div class="cart-head"><div><h2>Votre panier</h2><p>Références et quantités de votre demande.</p></div><button class="cart-close" id="cartClose">×</button></div>
-<div id="cartItems"></div><div class="cart-total" id="cartTotal">Total : 0,00 €</div>
+<div id="cartItems"></div><div class="cart-total" id="cartShipping"></div><div class="cart-total" id="cartTotal">Total : 0,00 €</div>
 <label for="cartMessage"><strong>Votre message ou demande de personnalisation</strong></label>
 <textarea class="cart-message" id="cartMessage" placeholder="Ex. : Je voudrais ajouter un prénom, une date, une couleur particulière..."></textarea>
 <a class="cart-send" id="cartEmail" href="#">Envoyer par e-mail</a>
@@ -868,6 +868,9 @@ document.querySelectorAll("#halloween .halloween-add-cart").forEach(button=>{
   });
 });
 
+const weights={"PCB":10,"PLA":10,"PRE":95,"TAB":135,"DPO":101,"SMU":35,"BO":5,"MP":3,"V3D":5,"HAL-FAN":215,"HAL-CHA":160,"HAL-SOR":35,"HAL-EPO":35,"HAL-LOU":35};
+function weightOf(ref){for(const k in weights){if(ref.startsWith(k))return weights[k]}return 101}
+function shipping(ar){let w=ar.reduce((a,x)=>a+weightOf(x.ref)*x.qty,0)+10;if(w<=20)return{cost:1.90,label:"Frais d’envoi estimés (lettre, France) : 1,90 €"};if(w<=100)return{cost:3.50,label:"Frais d’envoi estimés (lettre renforcée, France) : 3,50 €"};return{cost:null,label:"Frais d’envoi : colis à partir de 5,90 €, montant exact confirmé avant paiement selon le poids."}}
 function save(){localStorage.setItem("duvalCart",JSON.stringify(cart))}
 function esc(x){let d=document.createElement("div");d.textContent=x;return d.innerHTML}
 function render(){
@@ -878,7 +881,7 @@ function render(){
 
   if(!ar.length){
     box.innerHTML="<p>Votre panier est vide.</p>";
-    document.getElementById("cartTotal").textContent="Total : 0,00 €";
+    document.getElementById("cartTotal").textContent="Total : 0,00 €";document.getElementById("cartShipping").textContent="";
     ["cartEmail","cartWhatsapp","cartSms"].forEach(id=>document.getElementById(id).style.display="none");
     document.getElementById("cartMessage").style.display="none";
     document.querySelector('label[for="cartMessage"]').style.display="none";
@@ -896,13 +899,13 @@ function render(){
     box.appendChild(r);
   });
 
-  document.getElementById("cartTotal").textContent="Total : "+money(total);
+  const ship=shipping(ar);document.getElementById("cartShipping").textContent=ship.label;document.getElementById("cartTotal").textContent=ship.cost!==null?"Total estimé, envoi compris : "+money(total+ship.cost):"Total des articles : "+money(total);
   const email=document.getElementById("cartEmail"), wa=document.getElementById("cartWhatsapp"), sms=document.getElementById("cartSms"), note=document.getElementById("cartMessage"), label=document.querySelector('label[for="cartMessage"]');
   [email,wa,sms].forEach(el=>el.style.display="block"); note.style.display="block"; label.style.display="block";
   let lines=ar.map(x=>"• Réf. "+x.ref+" — "+x.name+" — Quantité : "+x.qty+" — "+money(x.price)+" / unité");
   function message(){
     let extra=note.value.trim();
-    return "Bonjour Anthony,\n\nJe souhaite commander :\n"+lines.join("\n")+"\n\nTotal : "+money(total)+(extra?"\n\nMa demande / personnalisation :\n"+extra:"")+"\n\nMerci de me confirmer la disponibilité.";
+    return "Bonjour Anthony,\n\nJe souhaite commander :\n"+lines.join("\n")+"\n\n"+ship.label+"\n"+(ship.cost!==null?"Total estimé, envoi compris : "+money(total+ship.cost):"Total des articles : "+money(total))+(extra?"\n\nMa demande / personnalisation :\n"+extra:"")+"\n\nMerci de me confirmer la disponibilité.";
   }
   function updateLinks(){
     const msg=message();
